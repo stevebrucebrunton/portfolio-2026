@@ -270,7 +270,7 @@ box-sizing: border-box;
 font-size: 23px;
 font-weight: 700; 
 margin-top: 8px; 
-margin-bottom: 2px; 
+margin-bottom: 8px; 
 font-family: 'MuseoSans300', sans-serif; 
 color: var(--hover-pink); 
 line-height: 1.05; 
@@ -393,7 +393,7 @@ width: 100%;
 #project-title { 
 font-size: 16.5px; 
 margin-top: 8px;
-margin-bottom: 2px; 
+margin-bottom: 8px; 
 line-height: 1.05; 
 }
 
