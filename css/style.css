@@ -235,30 +235,29 @@ transition: background-color 0.2s;
 .lightbox-container { display: none; position: fixed; z-index: 1000; top: -2px; bottom: -2px; left: -2px; right: -2px; background-color: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
 
 .lightbox-content { 
-display: flex; 
-flex-direction: column; 
+display: grid; 
+grid-template-rows: auto minmax(80px, 1fr) auto;
+align-content: center;
+justify-items: center;
 width: 860px;
 max-width: calc(100vw - 240px);
 max-height: calc(100dvh - 80px); 
 margin: 0 auto;
-align-items: center; 
 z-index: 1002; 
 position: relative;
 }
 
 .lightbox-image-wrapper {
-display: flex;
-justify-content: center;
-align-items: center;
+display: grid;
+place-items: center;
 position: static; 
-flex: 1 1 auto;
-min-height: 0;
 width: 100%;
+height: 100%;
+min-height: 0;
 max-width: 100%;
 }
 
 .project-text { 
-flex-shrink: 0;
 margin-top: var(--space-m); 
 margin-bottom: 0; 
 color: var(--white);  
@@ -282,9 +281,9 @@ white-space: pre-wrap;
 #project-desc p:last-child { margin-bottom: 0; }
 #project-desc strong { font-weight: 700; }
 
-#page-counter { flex-shrink: 0; color: var(--pink); font-family: 'MuseoSans300', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; margin-bottom: var(--space-m); width: 100%; text-align: left; visibility: hidden; }
+#page-counter { color: var(--pink); font-family: 'MuseoSans300', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; margin-bottom: var(--space-m); width: 100%; text-align: left; visibility: hidden; }
 
-#lightbox-img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; cursor: pointer; }
+#lightbox-img { max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; width: auto; height: auto; object-fit: contain; cursor: pointer; }
 
 .close-btn { position: absolute; top: 32px; right: 48px; color: var(--white); font-size: 48px; cursor: pointer; z-index: 1003; transition: color 0.2s;}
 
@@ -362,10 +361,10 @@ padding: 8px;
 }
 
 .lightbox-content { 
-display: flex;
-flex-direction: column;
-justify-content: center; 
-align-items: center;
+display: grid;
+grid-template-rows: auto minmax(80px, 1fr) auto;
+align-content: center;
+justify-items: center;
 width: calc(100% - 88px); 
 max-width: calc(100% - 88px); 
 max-height: calc(100dvh - 96px); 
@@ -376,17 +375,15 @@ min-width: 0;
 
 .lightbox-image-wrapper {
 position: relative; 
-display: flex;
-justify-content: center;
-align-items: center;
-flex: 1 1 auto;
-min-height: 0;
+display: grid;
+place-items: center;
 width: 100%;
+height: 100%;
+min-height: 0;
 min-width: 0;
 }
 
 .project-text { 
-flex-shrink: 0; 
 text-align: left;  
 margin-top: 16px;  
 margin-bottom: 0;
@@ -410,7 +407,9 @@ display: block;
 margin: 0 auto;
 max-height: 100%; 
 min-height: 0;
+min-width: 0;
 width: auto; 
+height: auto; 
 max-width: 100%; 
 object-fit: contain; 
 }
@@ -418,7 +417,6 @@ object-fit: contain;
 #page-counter { 
 margin-bottom: 12px; 
 text-align: left; 
-flex-shrink: 0; 
 width: 100%;
 }
 
