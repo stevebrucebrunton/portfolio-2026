@@ -50,6 +50,10 @@
 }
 
 /* - 2. GLOBAL STYLES - */
+html {
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+}
 html, body { 
 overflow-x: hidden; 
 width: 100%; 
