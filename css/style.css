@@ -237,9 +237,9 @@ transition: background-color 0.2s;
 .lightbox-content { 
 display: flex; 
 flex-direction: column; 
+width: 860px;
 max-width: calc(100vw - 240px);
 max-height: 90%; 
-width: fit-content; 
 margin: 0 auto;
 align-items: center; 
 z-index: 1002; 
@@ -251,6 +251,7 @@ display: flex;
 justify-content: center;
 align-items: center;
 position: static; 
+width: 100%;
 max-width: 100%;
 }
 
@@ -259,8 +260,7 @@ margin-top: var(--space-m);
 margin-bottom: 0; 
 color: var(--white);  
 text-align: left;  
-width: 0;  
-min-width: 100%;  
+width: 100%;  
 box-sizing: border-box;
 }
 
@@ -363,7 +363,7 @@ display: flex;
 flex-direction: column;
 justify-content: center; 
 align-items: center;
-width: fit-content; 
+width: calc(100% - 88px); 
 max-width: calc(100% - 88px); 
 max-height: calc(100dvh - 120px); 
 padding: 0;
@@ -383,8 +383,7 @@ flex-shrink: 0;
 text-align: left;  
 margin-top: 16px;  
 margin-bottom: 0;
-width: 0;
-min-width: 100%;
+width: 100%;
 }
 
 #project-title { 
@@ -413,8 +412,7 @@ object-fit: contain;
 margin-bottom: 12px; 
 text-align: left; 
 flex-shrink: 0; 
-width: 0;
-min-width: 100%;
+width: 100%;
 }
 
 .nav-btn { 
