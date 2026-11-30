@@ -239,7 +239,7 @@ display: flex;
 flex-direction: column; 
 width: 860px;
 max-width: calc(100vw - 240px);
-max-height: 90%; 
+max-height: calc(100dvh - 80px); 
 margin: 0 auto;
 align-items: center; 
 z-index: 1002; 
@@ -251,11 +251,14 @@ display: flex;
 justify-content: center;
 align-items: center;
 position: static; 
+flex: 1 1 auto;
+min-height: 0;
 width: 100%;
 max-width: 100%;
 }
 
 .project-text { 
+flex-shrink: 0;
 margin-top: var(--space-m); 
 margin-bottom: 0; 
 color: var(--white);  
@@ -279,9 +282,9 @@ white-space: pre-wrap;
 #project-desc p:last-child { margin-bottom: 0; }
 #project-desc strong { font-weight: 700; }
 
-#page-counter { color: var(--pink); font-family: 'MuseoSans300', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; margin-bottom: var(--space-m); width: 100%; text-align: left; visibility: hidden; }
+#page-counter { flex-shrink: 0; color: var(--pink); font-family: 'MuseoSans300', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; margin-bottom: var(--space-m); width: 100%; text-align: left; visibility: hidden; }
 
-#lightbox-img { max-width: 100%; max-height: 70vh; object-fit: contain; cursor: pointer; }
+#lightbox-img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; cursor: pointer; }
 
 .close-btn { position: absolute; top: 32px; right: 48px; color: var(--white); font-size: 48px; cursor: pointer; z-index: 1003; transition: color 0.2s;}
 
@@ -365,7 +368,7 @@ justify-content: center;
 align-items: center;
 width: calc(100% - 88px); 
 max-width: calc(100% - 88px); 
-max-height: calc(100dvh - 120px); 
+max-height: calc(100dvh - 96px); 
 padding: 0;
 box-sizing: border-box;
 min-width: 0;
@@ -373,7 +376,11 @@ min-width: 0;
 
 .lightbox-image-wrapper {
 position: relative; 
-display: block; 
+display: flex;
+justify-content: center;
+align-items: center;
+flex: 1 1 auto;
+min-height: 0;
 width: 100%;
 min-width: 0;
 }
@@ -401,8 +408,8 @@ margin-bottom: 0;
 #lightbox-img { 
 display: block;
 margin: 0 auto;
-flex-grow: 0; 
-max-height: 60dvh; 
+max-height: 100%; 
+min-height: 0;
 width: auto; 
 max-width: 100%; 
 object-fit: contain; 
