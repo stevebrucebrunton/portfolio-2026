@@ -261,7 +261,7 @@ box-sizing: border-box;
 }
 
 #project-title { 
-font-size: 21px;
+font-size: 23px;
 font-weight: 700; 
 margin-top: 8px; 
 margin-bottom: 2px; 
@@ -270,7 +270,7 @@ color: var(--hover-pink);
 line-height: 1.05; 
 white-space: pre-wrap; 
 }
-#project-desc { font-family: 'MuseoSans300', sans-serif; font-size: 10.5px; line-height: 1.4; }
+#project-desc { font-family: 'MuseoSans300', sans-serif; font-size: 11.5px; line-height: 1.4; }
 #project-desc p { font-size: inherit; line-height: inherit; margin-top: 0; margin-bottom: var(--space-m); }
 #project-desc p:last-child { margin-bottom: 0; }
 #project-desc strong { font-weight: 700; }
@@ -384,14 +384,14 @@ min-width: 100%;
 }
 
 #project-title { 
-font-size: 15px; 
+font-size: 16.5px; 
 margin-top: 8px;
 margin-bottom: 2px; 
 line-height: 1.05; 
 }
 
 #project-desc { 
-font-size: 9px; 
+font-size: 10px; 
 margin-bottom: 0; 
 }
 
