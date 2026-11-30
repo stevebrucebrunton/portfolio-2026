@@ -177,7 +177,7 @@ min-width: 300px;
 .about-text p { 
 font-family: 'MuseoSans', sans-serif; 
 font-weight: 100;
-font-size: 17.5px; 
+font-size: 16px; 
 }
 .about-text p:first-child { margin-top: -5px; }
 
@@ -270,6 +270,9 @@ line-height: 1.05;
 white-space: pre-wrap; 
 }
 #project-desc { font-family: 'MuseoSans300', sans-serif; line-height: 1.4; }
+#project-desc p { font-size: inherit; line-height: inherit; margin-top: 0; margin-bottom: var(--space-m); }
+#project-desc p:last-child { margin-bottom: 0; }
+#project-desc strong { font-weight: 700; }
 
 #page-counter { color: var(--pink); font-family: 'MuseoSans300', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; margin-bottom: var(--space-m); width: 100%; text-align: left; visibility: hidden; }
 

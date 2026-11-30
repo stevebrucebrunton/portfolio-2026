@@ -81,7 +81,7 @@ $(document).ready(function() {
         currentSubIndex = subIndex;
 
         $('#project-title').text($item.attr('data-title'));
-        $('#project-desc').text($item.attr('data-desc'));
+        $('#project-desc').html($item.attr('data-desc'));
 
         updateLightboxContent();
 
