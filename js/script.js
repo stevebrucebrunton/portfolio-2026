@@ -138,41 +138,21 @@ $(document).ready(function() {
         const formEl = this;
         const $message = $('#success-message');
         const $submitBtn = $form.find('.submit-btn');
+
+        const formData = new FormData(formEl);
         
         $submitBtn.prop('disabled', true).text('SENDING...');
 
-        const formData = new FormData(formEl);
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(function() {
-            controller.abort();
-        }, 25000);
-
-        fetch("https://formsubmit.co/ajax/stevebrucebrunton@gmail.com", {
+        fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: {
-                "Accept": "application/json"
-            },
-            body: formData,
-            signal: controller.signal
+            body: formData
         })
         .then(function(response) {
-            clearTimeout(timeoutId);
-            if (!response.ok) {
-                throw new Error("Server returned status " + response.status);
-            }
-            return response.text();
+            return response.json();
         })
-        .then(function(text) {
-            let data = {};
-            try {
-                data = JSON.parse(text);
-            } catch (parseErr) {
-                data = { success: true };
-            }
-
-            if (data.success === "false" || data.success === false) {
-                throw new Error(data.message || "Submission rejected");
+        .then(function(data) {
+            if (!data.success) {
+                throw new Error(data.message || "Submission failed");
             }
 
             $form.fadeOut(300, function() {
@@ -187,13 +167,8 @@ $(document).ready(function() {
             });
         })
         .catch(function(err) {
-            clearTimeout(timeoutId);
             console.error("Contact form error:", err);
-            if (err.name === "AbortError") {
-                alert("The server took too long to respond. Your message may have still gone through, so please wait a moment before trying again.");
-            } else {
-                alert("Something went wrong sending your message. Please try again.");
-            }
+            alert("Something went wrong sending your message. Please try again.");
             $submitBtn.prop('disabled', false).text('SEND');
         });
     });
