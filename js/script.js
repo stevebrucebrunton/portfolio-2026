@@ -56,7 +56,6 @@ $(document).ready(function() {
     let currentImages = []; 
     let currentSubIndex = 0; 
 
-    // Mobile Touch and Hold Support for Color Overlays
     $galleryItems.on('touchstart', function() {
         $(this).addClass('touch-active');
     }).on('touchend touchcancel', function() {
@@ -81,7 +80,7 @@ $(document).ready(function() {
         currentSubIndex = subIndex;
 
         $('#project-title').text($item.attr('data-title'));
-        $('#project-desc').html($item.attr('data-desc'));
+        $('#project-desc').text($item.attr('data-desc'));
 
         updateLightboxContent();
 
@@ -140,30 +139,53 @@ $(document).ready(function() {
         const $submitBtn = $form.find('.submit-btn');
         
         $submitBtn.prop('disabled', true).text('SENDING...');
-        
-        $.ajax({
+
+        const formData = {};
+        $form.serializeArray().forEach(function(item) {
+            formData[item.name] = item.value;
+        });
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(function() {
+            controller.abort();
+        }, 12000);
+
+        fetch("https://formsubmit.co/ajax/stevebrucebrunton@gmail.com", {
             method: "POST",
-            url: "https://formsubmit.co/ajax/stevebrucebrunton@gmail.com",
-            dataType: "json",
-            accepts: "application/json",
-            data: $form.serialize(),
-            success: function() {
-                $form.fadeOut(300, function() {
-                    $message.fadeIn(300);
-                    $submitBtn.prop('disabled', false).text('SEND');
-                    setTimeout(function() {
-                        $message.fadeOut(300, function() { 
-                            $form[0].reset(); 
-                            $form.fadeIn(300); 
-                        });
-                    }, 3000); 
-                });
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
             },
-            error: function(err) {
-                alert("If this is your first test, please check your email to activate the form! Otherwise, something went wrong.");
-                console.log(err);
-                $submitBtn.prop('disabled', false).text('SEND');
+            body: JSON.stringify(formData),
+            signal: controller.signal
+        })
+        .then(function(response) {
+            clearTimeout(timeoutId);
+            if (!response.ok) {
+                throw new Error("Network response was not ok");
             }
+            return response.json();
+        })
+        .then(function(data) {
+            if (data.success === "false" || data.success === false) {
+                throw new Error(data.message || "Submission failed");
+            }
+            $form.fadeOut(300, function() {
+                $message.fadeIn(300);
+                $submitBtn.prop('disabled', false).text('SEND');
+                setTimeout(function() {
+                    $message.fadeOut(300, function() { 
+                        $form[0].reset(); 
+                        $form.fadeIn(300); 
+                    });
+                }, 3000); 
+            });
+        })
+        .catch(function(err) {
+            clearTimeout(timeoutId);
+            alert("Something went wrong sending your message. Please try again.");
+            console.error(err);
+            $submitBtn.prop('disabled', false).text('SEND');
         });
     });
 });
