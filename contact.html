@@ -51,6 +51,57 @@
         </main>
     </div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="js/script.js?v=3"></script>
+    <script src="js/script.js?v=4"></script>
+    <script>
+        $(document).ready(function() {
+            $('#contact-form').off('submit').on('submit', function(e) {
+                e.preventDefault();
+                const $form = $(this);
+                const formEl = this;
+                const $message = $('#success-message');
+                const $submitBtn = $form.find('.submit-btn');
+
+                const formData = new FormData(formEl);
+                const payload = Object.fromEntries(formData);
+                delete payload.botcheck;
+
+                $submitBtn.prop('disabled', true).text('SENDING...');
+
+                fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(function(response) {
+                    return response.json().then(function(data) {
+                        if (!response.ok || !data.success) {
+                            throw new Error(data.message || "Submission failed");
+                        }
+                        return data;
+                    });
+                })
+                .then(function() {
+                    $form.fadeOut(300, function() {
+                        $message.fadeIn(300);
+                        $submitBtn.prop('disabled', false).text('SEND');
+                        setTimeout(function() {
+                            $message.fadeOut(300, function() {
+                                formEl.reset();
+                                $form.fadeIn(300);
+                            });
+                        }, 3000);
+                    });
+                })
+                .catch(function(err) {
+                    console.error("Contact form error:", err);
+                    alert("Could not send message: " + err.message);
+                    $submitBtn.prop('disabled', false).text('SEND');
+                });
+            });
+        });
+    </script>
 </body>
 </html>

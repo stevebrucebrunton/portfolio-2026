@@ -80,7 +80,7 @@ $(document).ready(function() {
         currentSubIndex = subIndex;
 
         $('#project-title').text($item.attr('data-title'));
-        $('#project-desc').text($item.attr('data-desc'));
+        $('#project-desc').html($item.attr('data-desc'));
 
         updateLightboxContent();
 
@@ -132,7 +132,7 @@ $(document).ready(function() {
     });
 
     /* - 4. CONTACT FORM SUBMISSION - */
-    $('#contact-form').on('submit', function(e) {
+    $('#contact-form').off('submit').on('submit', function(e) {
         e.preventDefault(); 
         const $form = $(this);
         const formEl = this;
@@ -140,15 +140,18 @@ $(document).ready(function() {
         const $submitBtn = $form.find('.submit-btn');
 
         const formData = new FormData(formEl);
+        const payload = Object.fromEntries(formData);
+        delete payload.botcheck;
         
         $submitBtn.prop('disabled', true).text('SENDING...');
 
         fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: {
+                "Content-Type": "application/json",
                 "Accept": "application/json"
             },
-            body: formData
+            body: JSON.stringify(payload)
         })
         .then(function(response) {
             return response.json().then(function(data) {
@@ -172,7 +175,7 @@ $(document).ready(function() {
         })
         .catch(function(err) {
             console.error("Contact form error:", err);
-            alert("Something went wrong sending your message. Please try again.");
+            alert("Could not send message: " + err.message);
             $submitBtn.prop('disabled', false).text('SEND');
         });
     });
