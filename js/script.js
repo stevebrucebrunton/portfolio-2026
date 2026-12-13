@@ -145,16 +145,20 @@ $(document).ready(function() {
 
         fetch("https://api.web3forms.com/submit", {
             method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
             body: formData
         })
         .then(function(response) {
-            return response.json();
+            return response.json().then(function(data) {
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Submission failed");
+                }
+                return data;
+            });
         })
-        .then(function(data) {
-            if (!data.success) {
-                throw new Error(data.message || "Submission failed");
-            }
-
+        .then(function() {
             $form.fadeOut(300, function() {
                 $message.fadeIn(300);
                 $submitBtn.prop('disabled', false).text('SEND');
