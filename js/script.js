@@ -135,47 +135,52 @@ $(document).ready(function() {
     $('#contact-form').on('submit', function(e) {
         e.preventDefault(); 
         const $form = $(this);
+        const formEl = this;
         const $message = $('#success-message');
         const $submitBtn = $form.find('.submit-btn');
         
         $submitBtn.prop('disabled', true).text('SENDING...');
 
-        const formData = {};
-        $form.serializeArray().forEach(function(item) {
-            formData[item.name] = item.value;
-        });
+        const formData = new FormData(formEl);
 
         const controller = new AbortController();
         const timeoutId = setTimeout(function() {
             controller.abort();
-        }, 12000);
+        }, 25000);
 
         fetch("https://formsubmit.co/ajax/stevebrucebrunton@gmail.com", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
                 "Accept": "application/json"
             },
-            body: JSON.stringify(formData),
+            body: formData,
             signal: controller.signal
         })
         .then(function(response) {
             clearTimeout(timeoutId);
             if (!response.ok) {
-                throw new Error("Network response was not ok");
+                throw new Error("Server returned status " + response.status);
             }
-            return response.json();
+            return response.text();
         })
-        .then(function(data) {
-            if (data.success === "false" || data.success === false) {
-                throw new Error(data.message || "Submission failed");
+        .then(function(text) {
+            let data = {};
+            try {
+                data = JSON.parse(text);
+            } catch (parseErr) {
+                data = { success: true };
             }
+
+            if (data.success === "false" || data.success === false) {
+                throw new Error(data.message || "Submission rejected");
+            }
+
             $form.fadeOut(300, function() {
                 $message.fadeIn(300);
                 $submitBtn.prop('disabled', false).text('SEND');
                 setTimeout(function() {
                     $message.fadeOut(300, function() { 
-                        $form[0].reset(); 
+                        formEl.reset(); 
                         $form.fadeIn(300); 
                     });
                 }, 3000); 
@@ -183,8 +188,12 @@ $(document).ready(function() {
         })
         .catch(function(err) {
             clearTimeout(timeoutId);
-            alert("Something went wrong sending your message. Please try again.");
-            console.error(err);
+            console.error("Contact form error:", err);
+            if (err.name === "AbortError") {
+                alert("The server took too long to respond. Your message may have still gone through, so please wait a moment before trying again.");
+            } else {
+                alert("Something went wrong sending your message. Please try again.");
+            }
             $submitBtn.prop('disabled', false).text('SEND');
         });
     });
